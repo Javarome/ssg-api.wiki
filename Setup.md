@@ -22,3 +22,5 @@ try {
   console.error(err, context.inputFile.name, "=>", context.outputFile.name)
 }
 ```
+
+Also see setup for [[Testing]]
