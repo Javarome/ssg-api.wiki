@@ -4,7 +4,7 @@ Ssg manipulates files through a `SsgFile` types, which contain:
 - the detected (or specified) `encoding` of the file contents (`utf8`, `latin1`, etc.)
 - the `contents` of the file, as a string
 - the `lastModified` Date of the file
-- the detected (or specified) `lang`uage of the file contents (`file_fr.txt` will imply french for instance).
+- the detected (or specified) `lang`uage of the file contents and its `variants` (`file_fr.txt` will imply french for instance).
 
 You can:
 
