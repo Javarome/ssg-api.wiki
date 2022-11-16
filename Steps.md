@@ -1,4 +1,4 @@
-The [Ssg](https://github.com/Javarome/ssg-api/blob/main/src/Ssg.ts) execute a number of [Step](https://github.com/Javarome/ssg-api/blob/main/src/step/SsgStep.ts)s,
+The [[Ssg]] execute a number of [Step](https://github.com/Javarome/ssg-api/blob/main/src/step/SsgStep.ts)s,
 sequentially (this allows steps to rely on replacements from a previous one).
 
 For instance:
