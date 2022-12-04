@@ -12,9 +12,9 @@ import {Ssg, SsgContextImpl, SsgConfig} from "ssg-api"
 const config: SsgConfig = {outDir: "out"}
 const ssg = new Ssg(config)
               .add(firstStep)
-              .add(nextStep)  // See "Concepts" for a description of steps
+  .add(nextStep)  // See "Concepts" for a description of steps
 
-const context = new SsgContextImpl("fr", {})
+const context = new SsgContextImpl("fr")
 try {
   const result = await ssg.start(context)
   console.log("Completed", result)

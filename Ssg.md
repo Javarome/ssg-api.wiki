@@ -13,7 +13,7 @@ For instance:
 import {SsgConfig, SsgContextImpl, Ssg, ContentStep, CopyStep} from "ssg-api"
 
 const config: SsgConfig = {outDir: "out"}
-const context = new SsgContextImpl("fr", {})
+const context = new SsgContextImpl("fr")
 
 new Ssg(config)
   .add(new ContentStep(contentConfigs, outputFunc))

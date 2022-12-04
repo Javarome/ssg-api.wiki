@@ -16,7 +16,7 @@ A `SsgContext` holds context variables that can be updated or queried by any cod
 A context is with a `locale` and a set of variables, which can be initially empty:
 
 ```ts
-const context = new SsgContextImpl("fr", {})
+const context = new SsgContextImpl("fr")
 ```
 
 or non-empty, even with a specified type if needed:
