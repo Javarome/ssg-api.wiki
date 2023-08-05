@@ -1,5 +1,5 @@
 The [[Ssg]] execute a number of [Step](https://github.com/Javarome/ssg-api/blob/main/src/step/SsgStep.ts)s,
-sequentially (this allows steps to rely on replacements from a previous one).
+sequentially (to allows steps to rely on replacements from a previous step).
 
 For instance:
 
