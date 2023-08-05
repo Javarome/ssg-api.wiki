@@ -1,7 +1,13 @@
 The [[Ssg]] execute a number of [Step](https://github.com/Javarome/ssg-api/blob/main/src/step/SsgStep.ts)s,
 sequentially (to allows steps to rely on replacements from a previous step).
 
-For instance:
+Example of predefined steps are:
+
+- [CopyStep](https://github.com/Javarome/ssg-api/blob/main/src/step/CopyStep.ts) copies files;
+- [[ContentStep]] perform replacements in files contents (see predefined [replacements](Replacements.md)).
+- [DirectoryStep](https://github.com/Javarome/ssg-api/blob/main/src/step/DirectoryStep.ts) completes a template based on sub-directories, sequentially (to produce a listing of them, typically).
+
+Such steps can be added to a Ssg instance, before asking it to start performing them. For instance: 
 
 ```ts 
 import {SsgConfig, SsgContextImpl, Ssg, ContentStep, CopyStep} from "ssg-api"
@@ -17,14 +23,6 @@ new Ssg(config)
   .add(new CopyStep(copiesToDo))
   .start(context)
 ```
-
-## Predefined steps
-
-Ready-to-use steps implementations are:
-
-- [CopyStep](https://github.com/Javarome/ssg-api/blob/main/src/step/CopyStep.ts) copies files;
-- [[ContentStep]] perform replacements in files contents (see predefined [replacements](Replacements.md)).
-- [DirectoryStep](https://github.com/Javarome/ssg-api/blob/main/src/step/DirectoryStep.ts) completes a template based on sub-directories, sequentially (to produce a listing of them, typically).
 
 ## Custom step
 
