@@ -3,7 +3,7 @@ sequentially (to allows steps to rely on replacements from a previous step).
 
 Example of predefined steps are:
 
-- [[ContentStep]] perform [replacements](Replacements.md) in files contents.
+- [[ContentStep]] perform [[Replacements]] in files contents.
 - [DirectoryStep](https://github.com/Javarome/ssg-api/blob/main/src/step/DirectoryStep.ts) completes a template based on sub-directories, 
 - [CopyStep](https://github.com/Javarome/ssg-api/blob/main/src/step/CopyStep.ts) copies files;
 sequentially (to produce a listing of them, typically).
