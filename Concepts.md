@@ -1,5 +1,3 @@
 - [[Steps]]
-    - [[ContentStep]]
-        - [[Replacements]]
 - [[SsgFile]]
 - [[Context]]
