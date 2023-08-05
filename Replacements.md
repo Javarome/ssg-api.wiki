@@ -19,7 +19,7 @@ A number predefined replace commands are also available:
 
 and others in the repository (you'll find a number of [SSI](https://fr.wikipedia.org/wiki/Server_Side_Includes) ones because RR0 used to rely on them).
 
-- For instance:
+For instance:
 
 ```ts 
 const contentConfigs: ContentStepConfig[] = [
