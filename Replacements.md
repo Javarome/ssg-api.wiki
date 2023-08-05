@@ -1,4 +1,4 @@
-ContentStep replacements are classes implementing the [`ReplaceCommand`](https://github.com/Javarome/ssg-api/blob/main/src/step/content/replace/ReplaceCommand.ts) interface,
+[[ContentStep]] replacements implement the [`ReplaceCommand`](https://github.com/Javarome/ssg-api/blob/main/src/step/content/replace/ReplaceCommand.ts) interface,
 so **you can define your own replacements**.
 
 A number predefined replace commands are also available:
