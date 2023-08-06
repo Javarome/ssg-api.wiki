@@ -13,7 +13,7 @@ A number predefined replacements commands are available:
 
 and others in the repository (you'll find a number of [SSI](https://fr.wikipedia.org/wiki/Server_Side_Includes) commands because RR0 used to rely on them).
 
-To use such replacement commands, just provide instances of them to your ContentStep. For instance:
+To use such replacement commands, just provide instances of them to your `ContentStep`. For instance:
 
 ```ts 
 const contentConfigs: ContentStepConfig[] = [
@@ -47,13 +47,9 @@ const contentConfigs: ContentStepConfig[] = [
     }
   }
 ]
-
-new Ssg(config)
-  .add(new ContentStep(contentConfigs, outputFunc))
-  .start(context)   // Start the generation
-  .then(result => console.log("Completed", result))
-  .catch(err => console.error(err, context.inputFile.name, "=>", context.outputFile.name))
 ```
+
+Those commands will be executed sequentially (so that each replacement can build upon previous replacements) on the contents of each file handled by the `ContentStep`.
 
 # Custom
 
