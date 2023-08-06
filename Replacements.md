@@ -13,40 +13,49 @@ A number predefined replacements commands are available:
 
 and others in the repository (you'll find a number of [SSI](https://fr.wikipedia.org/wiki/Server_Side_Includes) commands because RR0 used to rely on them).
 
-To use such replacement commands, just provide instances of them to your `ContentStep`. For instance:
+To use such replacement commands, just provide instances of them to a configuration of your `ContentStep`. 
+Your need a `ContentConfig` for each set of files your want apply the same replacements to. So you'll probably only need only one, but here is a general example of using 2 content step configs:
 
 ```ts 
-const contentConfigs: ContentStepConfig[] = [
-  {  // A content config that converts .htaccess to netlify.toml format
-    roots: [".htaccess"],
-    replacements: [new HtAccessToNetlifyConfigReplaceCommand("https://rr0.org/")],
-    getOutputFile(context: SsgContext): SsgFile {
-      return SsgFile.readOrNew(context, "netlify.toml", "utf-8")
-    }
-  },
-  {  // A content config that replaces parts in roots
-    roots: ["index.html", "404.html", "pages/**/*.html"],
-    replacements: [
-      new SsiIncludeReplaceCommand(),
-      new TitleReplaceCommand(),
-      new StringEchoVarReplaceCommand("mail"),
-      new AngularExpressionReplaceCommand(),
-      new SsiEchoVarReplaceCommand("copyright"),
-      new SsiIfReplaceCommand(),
-      new SsiSetVarReplaceCommand("title", (match: string, ...args: any[]) => `<title>${args[0]}</title>`),
-      new SsiLastModifiedReplaceCommand(context.time.options),
-      new AuthorReplaceCommand(),
-      new HtmlTagReplaceCommand("time", new MyTimeReplacerFactory()),
-      new ClassRegexReplaceCommand("people", new MyPeopleClassReplacerFactory()),
-      new ClassRegexReplaceCommand("part(.?)", new MyPartXReplacerFactory()),
-      new LinkReplaceCommand(),
-      new AnchorReplaceCommand("https://my.base.url/")
-    ],
-    getOutputFile(context: SsgContext): SsgFile {
-      return context.inputFile  // Under output root, I don't want to change the file path.
-    }
+const contentStepConfig1 = {  // A content config that converts .htaccess to netlify.toml format
+  roots: [".htaccess"],
+  replacements: [new HtAccessToNetlifyConfigReplaceCommand("https://rr0.org/")],
+  getOutputFile(context: SsgContext): SsgFile {
+    return SsgFile.readOrNew(context, "netlify.toml", "utf-8")
   }
-]
+}
+
+const contentStepConfig2 = {  // Another content config that replaces parts in roots
+  roots: ["index.html", "404.html", "pages/**/*.html"],
+  replacements: [
+    new SsiIncludeReplaceCommand(),
+    new TitleReplaceCommand(),
+    new StringEchoVarReplaceCommand("mail"),
+    new AngularExpressionReplaceCommand(),
+    new SsiEchoVarReplaceCommand("copyright"),
+    new SsiIfReplaceCommand(),
+    new SsiSetVarReplaceCommand("title", (match: string, ...args: any[]) => `<title>${args[0]}</title>`),
+    new SsiLastModifiedReplaceCommand(context.time.options),
+    new AuthorReplaceCommand(),
+    new HtmlTagReplaceCommand("time", new MyTimeReplacerFactory()),
+    new ClassRegexReplaceCommand("people", new MyPeopleClassReplacerFactory()),
+    new ClassRegexReplaceCommand("part(.?)", new MyPartXReplacerFactory()),
+    new LinkReplaceCommand(),
+    new AnchorReplaceCommand("https://my.base.url/")
+  ],
+  getOutputFile(context: SsgContext): SsgFile {
+    return context.inputFile  // Under output root, I don't want to change the file path.
+  }
+
+const contentConfigs: ContentStepConfig[] = [contentStepConfig2, contentStepConfig2]
+
+const myContentStep = new ContentStep(contentConfigs, outputFunc);
+
+new Ssg(config)
+  .add(myContentStep) // The only step in this example is content replacements
+  .start(context)     // Start the generation
+  .then(result => console.log("Completed", result))
+  .catch(err => console.error(err, context.inputFile.name, "=>", context.outputFile.name))
 ```
 
 Those commands will be executed sequentially (so that each replacement can build upon previous replacements) on the contents of each file handled by the `ContentStep`.
