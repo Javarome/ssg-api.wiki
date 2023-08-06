@@ -10,10 +10,10 @@ Each of these configs specifies how the ContentStep will:
 
 ## Configurations
 
-A `ContentStep` processes a set of configuration, which defines:
-- which files have to be processed
-- which replacements have to be executed on the contents of those files
-- what is will be the output file for each input file
+A `ContentStep` processes a set of configurations, which defines:
+- which **files** have to be processed
+- which **replacements** have to be executed on the contents of those files
+- what is will be the **output** file for each input file
 
 For instance:
 
