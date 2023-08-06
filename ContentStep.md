@@ -15,12 +15,14 @@ A `ContentStep` processes a set of configurations, which defines:
 - which **replacements** have to be executed on the contents of those files
 - what is will be the **output** file for each input file
 
-For instance:
+For instance, the `ContentStepConfig` configuration below is about writing a `netlify.toml` file which as generated from the contents of an `.htaccess` file:
 
 ```ts
-const contentStepConfig1 = {  // First content config is about writing a netlify.toml file which as generated from the contents of an .htaccess file
+const contentStepConfig: ContentStepConfig = {    
   roots: [".htaccess"],
-  replacements: [new HtAccessToNetlifyConfigReplaceCommand("https://rr0.org/")],
+  replacements: [
+    new HtAccessToNetlifyConfigReplaceCommand("https://rr0.org/")
+  ],
   getOutputFile(context: SsgContext): SsgFile {
     return SsgFile.readOrNew(context, "netlify.toml", "utf-8")
   }
