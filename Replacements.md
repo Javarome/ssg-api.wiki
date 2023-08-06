@@ -1,6 +1,6 @@
 [[ContentStep]] replacements are commands that are executed on the contents of a file.
 
-A number predefined replacements are available:
+A number predefined replacements commands are available:
 
 - [SsiLastModifiedReplaceCommand](https://github.com/Javarome/ssg-api/blob/main/src/step/content/replace/html/ssi/SsiLastModifiedReplaceCommand.ts) replaces a SSI last-modified directive with the input file's last modified date.
 - [[IncludeReplacement]] to replace some content pattern with some file contents.
