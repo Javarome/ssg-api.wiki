@@ -8,11 +8,26 @@ Each of these configs specifies how the ContentStep will:
 1. execute its [[Replacements]] on each of them, until the file doesn't change anymore.
 1. saves the modified file contents in according to its `outputSpec`.
 
-## Example
+## Configurations
 
-## Configs
+A `ContentStep` processes a set of configuration, which defines:
+- which files have to be processed
+- which replacements have to be executed on the contents of those files
+- what is will be the output file for each input file
 
-The ContentStep below processes 2 content configs:
+For instance:
+
+```ts
+const contentStepConfig1 = {  // First content config is about writing a netlify.toml file which as generated from the contents of an .htaccess file
+  roots: [".htaccess"],
+  replacements: [new HtAccessToNetlifyConfigReplaceCommand("https://rr0.org/")],
+  getOutputFile(context: SsgContext): SsgFile {
+    return SsgFile.readOrNew(context, "netlify.toml", "utf-8")
+  }
+}
+```
+
+The example below processes 2 content configs:
 
 - one that converts a `.htaccess` file to a `netlify.toml` file ;
 - one that replace HTML and Ssg tags of files from large number of directories, with a series of replacements. In that case the output file name is not changed.
