@@ -17,7 +17,7 @@ To use such replacement commands, just provide instances of them to a configurat
 Your need a `ContentConfig` for each set of files your want apply the same replacements to. So you'll probably only need only one, but here is a general example of using 2 content step configs:
 
 ```ts 
-const contentStepConfig1 = {  // A content config that converts .htaccess to netlify.toml format
+const contentStepConfig1 = {  // First content config is about writing a netlify.toml file which as generated from the contents of an .htaccess file
   roots: [".htaccess"],
   replacements: [new HtAccessToNetlifyConfigReplaceCommand("https://rr0.org/")],
   getOutputFile(context: SsgContext): SsgFile {
@@ -25,7 +25,7 @@ const contentStepConfig1 = {  // A content config that converts .htaccess to net
   }
 }
 
-const contentStepConfig2 = {  // Another content config that replaces parts in roots
+const contentStepConfig2 = {  // Second content config is about issuing a series of replacements on all HTML pages + index + 404 file
   roots: ["index.html", "404.html", "pages/**/*.html"],
   replacements: [
     new SsiIncludeReplaceCommand(),
@@ -47,10 +47,12 @@ const contentStepConfig2 = {  // Another content config that replaces parts in r
     return context.inputFile  // Under output root, I don't want to change the file path.
   }
 
+// All the configurations for my contents step
 const contentConfigs: ContentStepConfig[] = [contentStepConfig2, contentStepConfig2]
 
 const myContentStep = new ContentStep(contentConfigs, outputFunc);
 
+// The generation itself
 new Ssg(config)
   .add(myContentStep) // The only step in this example is content replacements
   .start(context)     // Start the generation
