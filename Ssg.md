@@ -12,7 +12,11 @@ For instance:
 ```ts
 import {SsgConfig, SsgContextImpl, Ssg, ContentStep, CopyStep} from "ssg-api"
 
-const config: SsgConfig = {outDir: "out"}
+const config: SsgConfig = {
+  getOutputPath(context: SsgContext): string {
+    return path.join("out", context.file.name)
+  }
+}
 const context = new SsgContextImpl("fr")
 
 new Ssg(config)
