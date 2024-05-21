@@ -1,5 +1,4 @@
-This allows to replace some content pattern in the `context.inputFile`
-by the content of some file in the `context.outputFile`.
+This allows to replace some content pattern in `context.file.contents`
 
 This is typically used to include header and footer in files for instance.
 

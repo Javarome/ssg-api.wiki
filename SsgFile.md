@@ -10,7 +10,7 @@ You can:
 
 - get one for an existing (likely input) file using `SsgFile.read(context, fileName, encoding?)`
 - get or create in memory (if it doesn't exist) using `SsgFile.readOrNew(context, fileName, encoding?)`
-- save its (likely output) contents it in the output directory, using `context.outputFile.write()`
+- save its (likely output) contents it in the output directory, using `context.file.write()`
 
 ## HtmlSsgFile
 

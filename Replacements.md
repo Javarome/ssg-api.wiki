@@ -20,8 +20,8 @@ Your need a `ContentConfig` for each set of files your want apply the same repla
 const contentStepConfig1 = {  // First content config is about writing a netlify.toml file which as generated from the contents of an .htaccess file
   roots: [".htaccess"],
   replacements: [new HtAccessToNetlifyConfigReplaceCommand("https://rr0.org/")],
-  getOutputFile(context: SsgContext): SsgFile {
-    return SsgFile.readOrNew(context, "netlify.toml", "utf-8")
+  getOutputPath(context: SsgContext): string {
+    return "out/netlify.toml"
   }
 }
 
@@ -43,9 +43,10 @@ const contentStepConfig2 = {  // Second content config is about issuing a series
     new LinkReplaceCommand(),
     new AnchorReplaceCommand("https://my.base.url/")
   ],
-  getOutputFile(context: SsgContext): SsgFile {
-    return context.inputFile  // Under output root, I don't want to change the file path.
+  getOutputPath(context: SsgContext): string {
+    return "out/" + context.file.name  // Under output root, I don't want to change the file path.
   }
+}
 
 // All the configurations for my contents step
 const contentConfigs: ContentStepConfig[] = [contentStepConfig2, contentStepConfig2]
@@ -57,7 +58,7 @@ new Ssg(config)
   .add(myContentStep) // The only step in this example is content replacements
   .start(context)     // Start the generation
   .then(result => console.log("Completed", result))
-  .catch(err => console.error(err, context.inputFile.name, "=>", context.outputFile.name))
+  .catch(err => console.error(err, context.file.name))
 ```
 
 Those commands will be executed sequentially (so that each replacement can build upon previous replacements) on the contents of each file handled by the `ContentStep`.

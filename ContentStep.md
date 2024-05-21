@@ -23,8 +23,8 @@ const contentStepConfig: ContentStepConfig = {
   replacements: [
     new HtAccessToNetlifyConfigReplaceCommand("https://rr0.org/")
   ],
-  getOutputFile(context: SsgContext): SsgFile {
-    return SsgFile.readOrNew(context, "netlify.toml", "utf-8")
+  getOutputPath(context: SsgContext): string {
+    return "out/netlify.toml"
   }
 }
 ```
@@ -39,8 +39,8 @@ const contentConfigs: ContentStepConfig[] = [
   {
     roots: [".htaccess"],
     replacements: [new HtAccessToNetlifyConfigReplaceCommand("https://rr0.org/")],
-    getOutputFile(context: SsgContext): SsgFile {
-      return SsgFile.read(context, "netlify.toml", "utf-8")
+    getOutputPath(context: SsgContext): string {
+      return "out/netlify.toml"
     }
   },
   {
@@ -107,8 +107,8 @@ const contentConfigs: ContentStepConfig[] = [
       new OutlineReplaceCommand(),
       new AnchorReplaceCommand("https://rr0.org/")
     ],
-    getOutputFile(context: SsgContext): SsgFile {
-      return context.outputFile
+    getOutputPath(context: SsgContext): string {
+      return "out/" + context.file.name
     }
   }
 ]

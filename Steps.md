@@ -8,12 +8,16 @@ Example of predefined steps are:
 - [CopyStep](https://github.com/Javarome/ssg-api/blob/main/src/step/CopyStep.ts) copies files;
 sequentially (to produce a listing of them, typically).
 
-Such steps can be added to a Ssg instance, before asking it to start performing them. For instance: 
+Such steps can be added to a Ssg instance, before asking it to start performing them. For instance:
 
 ```ts 
-import {SsgConfig, SsgContextImpl, Ssg, ContentStep, CopyStep} from "ssg-api"
+import { ContentStep, CopyStep, Ssg, SsgConfig, SsgContextImpl } from "ssg-api"
 
-const config: SsgConfig = {outDir: "out"}
+const config: SsgConfig = {
+  getOutputPath(context: SsgContext): string {
+    return path.join("out", context.file.name)
+  }
+}
 const context = new SsgContextImpl("fr")
 
 new Ssg(config)
@@ -41,5 +45,4 @@ class MyStep implements SsgStep {
 }
 ```
 
-but it will typically use `context.inputFile` and `context.outFile` to perform a transformation.
-
+but it will typically use `context.file` to perform a transformation.

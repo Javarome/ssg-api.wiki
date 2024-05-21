@@ -1,8 +1,7 @@
 A [SsgContext](https://github.com/Javarome/ssg-api/blob/main/src/SsgContext.ts) is provided to Ssg methods (`SsgStep.execute(content)` and `ReplaceCommand.execute(context)`) to carry information about :
 
 - the current `locale`
-- the current `inputFile` that has been read
-- the current `outputFile` that is about to be written
+- the current `file` that has been read and is about to be written
 - [**variables**](#variables)
 - a [**logger**](#logger) to customize logging.
 - an optional `name` to customize logging.
@@ -36,7 +35,7 @@ Variables can be:
 
 ### Predefined variables
 
-Attributes of the `context.inputFile` (including as a `HtmlSsgFile`) are implicitly available as variables,
+Attributes of the `context.file` (including as a `HtmlSsgFile`) are implicitly available as variables,
 so that you can include `<!--#echo var="title" -->` in your files where you want the HTML title to be inserted for instance.
 
 ## Logger
