@@ -35,7 +35,7 @@ Variables can be:
 
 ### Predefined variables
 
-Attributes of the `context.file` (including as a `HtmlSsgFile`) are implicitly available as variables,
+Attributes of the `context.file` (including as a `HtmlFileContents`) are implicitly available as variables,
 so that you can include `<!--#echo var="title" -->` in your files where you want the HTML title to be inserted for instance.
 
 ## Logger

@@ -1,3 +1,3 @@
 - [[Steps]]
-- [[SsgFile]]
+- [[FileContents]]
 - [[Context]]

@@ -1,4 +1,4 @@
-Ssg manipulates files through a `SsgFile` types, which contain:
+Ssg manipulates files through a `FileContents` types, which contain:
 
 - the `name` of the file (including relative path)
 - the detected (or specified) `encoding` of the file contents (`utf8`, `latin1`, etc.)
@@ -8,11 +8,11 @@ Ssg manipulates files through a `SsgFile` types, which contain:
 
 You can:
 
-- get one for an existing (likely input) file using `SsgFile.read(context, fileName, encoding?)`
-- get or create in memory (if it doesn't exist) using `SsgFile.readOrNew(context, fileName, encoding?)`
+- get one for an existing (likely input) file using `FileContents.read(context, fileName, encoding?)`
+- get or create in memory (if it doesn't exist) using `FileContents.readOrNew(context, fileName, encoding?)`
 - save its (likely output) contents it in the output directory, using `context.file.write()`
 
-## HtmlSsgFile
+## HtmlFileContents
 
 HTML files automatic parsing will provide additional properties:
 
